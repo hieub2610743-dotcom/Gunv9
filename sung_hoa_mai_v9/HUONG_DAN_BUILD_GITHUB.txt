@@ -1,0 +1,44 @@
+MATCHLOCK MOD (SÚNG HỎA MAI) v9 — FABRIC 1.20.1 + GECKOLIB 4
+=============================================================
+
+1. YÊU CẦU CÀI ĐẶT KHI CHƠI
+----------------------------
+- Minecraft Java Edition 1.20.1
+- Fabric Loader >= 0.15.0 (khuyên dùng 0.15.11)
+- Fabric API (1.20.1, bản 0.92.2+1.20.1 trở lên)
+- GeckoLib 4 cho Fabric 1.20.1 (>= 4.4, bản build dùng 4.4.9)
+
+2. THAY ĐỔI MỚI Ở BẢN v9 (MOD v1.2.0)
+--------------------------------------
+- Vô hiệu hóa hoàn toàn tay phụ khi đang cầm súng: thêm LivingEntityMixin
+  chặn tryUseTotem (Totem bất tử ở tay phụ không kích hoạt được khi đang
+  cầm súng), chặn setCurrentHand(Hand.OFF_HAND) (chặn giơ khiên, ăn, uống)
+  và tự ngắt stopUsingItem() nếu đổi sang súng lúc đang dùng đồ tay phụ.
+- Đồng bộ chuyển động 2 tay góc nhìn thứ nhất: thêm MusketArmAnimator bám sát
+  keyframe bone root của reload, inspect, aim, shoot, aim_shoot, misfire và
+  bổ sung chuyển động tay trái (mở chảo mồi thuốc, đổ thuốc, rút & tống thông
+  nòng, mở chảo kiểm tra khi inspect).
+- Đưa cả súng lẫn 2 tay ra giữa màn hình khi Inspect (phím G): mượt mà dịch
+  chuyển súng và hai tay về trung tâm màn hình để quan sát rõ hai bên thân
+  súng, chảo thuốc và khóa cò, rồi hạ mượt về vị trí cầm bình thường.
+- Tăng tốc độ đạn bay x2: bulletSpeed mặc định nâng từ 4.0f lên 8.0f block/tick.
+- Màn hình cấu hình trực tiếp trong game (phím O) & file config/matchlock_mod.json:
+  4 tab gọn gàng (Đạn & Bắn, Tay phụ & Nạp, Ngắm & Inspect, Vị trí 2 Tay),
+  lưu bền vững và đồng bộ client <-> server (không cần cài thêm thư viện ngoài).
+
+3. CÁCH BUILD FILE .JAR TRÊN GITHUB ACTIONS
+--------------------------------------------
+1. Giải nén sung_hoa_mai_v9.zip vào một thư mục.
+2. Đưa TOÀN BỘ tệp & thư mục bên trong lên THƯ MỤC GỐC repo GitHub
+   (nhớ bật hiển thị tệp ẩn để không bỏ sót .github/ và .gitignore).
+3. Commit / Push lên nhánh chính -> tab Actions -> chờ workflow
+   "Build Fabric 1.20.1 Mod" chạy xanh -> tải artifact matchlock_mod-fabric-1.20.1.
+
+4. ĐIỀU KHIỂN TRONG GAME
+-------------------------
+- R            : Nạp đạn (animation 5.00s, 2 tay di chuyển đồng bộ).
+- Chuột phải   : Giữ để ngắm (ADS, zoom x1.5, khóa rung bước chân).
+- Chuột trái   : Bắn (tốc độ đạn mặc định 8.0 block/tick).
+- G            : Xem súng (Inspect — đưa cả súng lẫn 2 tay ra giữa màn hình).
+- O            : Mở màn hình cấu hình trực tiếp (có thể đổi phím trong Controls).
+- Lưu ý        : Khi đang cầm súng, tay phụ bị vô hiệu hóa hoàn toàn (kể cả Totem).
